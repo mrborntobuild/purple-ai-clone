@@ -2,8 +2,14 @@ import { GoogleGenAI, Type } from "@google/genai";
 import { OptimizationTarget } from "../types";
 
 // Initialize Gemini Client
-// We use process.env.API_KEY as per instructions.
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+// Use import.meta.env for Vite environment variables
+const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+
+if (!apiKey) {
+  console.error("VITE_GEMINI_API_KEY is not set. Please add it to your .env file.");
+}
+
+const ai = new GoogleGenAI({ apiKey: apiKey || "" });
 
 export const optimizePrompt = async (
   originalPrompt: string,
