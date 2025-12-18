@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { PromptOptimizer } from './components/PromptOptimizer';
@@ -8,14 +8,8 @@ import { CreatorTools } from './components/CreatorTools';
 import { Footer } from './components/Footer';
 
 const App: React.FC = () => {
-  const [showOptimizer, setShowOptimizer] = useState(false);
-
   const handleStartFree = () => {
-    setShowOptimizer(true);
-    // Smooth scroll to optimizer section
-    setTimeout(() => {
-      document.getElementById('optimizer-section')?.scrollIntoView({ behavior: 'smooth' });
-    }, 100);
+    window.location.href = 'https://greenlight-mu.vercel.app/';
   };
 
   return (
